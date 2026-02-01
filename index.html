@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>For Maki — From Surya</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="stage">
+    <video id="bgvideo" autoplay loop muted playsinline class="bgvideo" poster="photo.jpg">
+      <!-- If you have an MP4 background, replace bg.mp4 and uncomment the source line below -->
+      <!-- <source src="bg.mp4" type="video/mp4"> -->
+    </video>
+
+    <div class="overlay"></div>
+
+    <div class="content">
+      <div class="photo-frame" aria-hidden="true">
+        <img src="photo.jpg" alt="Surya and Maki">
+        <div class="glow"></div>
+      </div>
+
+      <h1 class="typed" id="typed"></h1>
+
+      <div class="buttons" id="buttons">
+        <button id="yes" class="btn yes">Yes 💖</button>
+        <button id="no" class="btn no" aria-disabled="true">No</button>
+      </div>
+
+      <div id="message" class="hidden">
+        <h2>Yay! 💘</h2>
+        <p>Can't wait to celebrate with you, Maki.</p>
+      </div>
+
+      <div class="sound-toggle">
+        <button id="soundBtn">🔈</button>
+      </div>
+    </div>
+  </div>
+
+  <audio id="bgmusic" loop>
+    <!-- Replace acoustic.mp3 with a short acoustic guitar MP3 file for the music -->
+    <source src="acoustic.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+
+  <script src="script.js"></script>
+</body>
+</html>

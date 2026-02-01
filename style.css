@@ -1,0 +1,52 @@
+/* Dreamy cinematic + romantic glow styles */
+:root{
+  --accent: #ff3b6b;
+  --bg-dark: rgba(0,0,0,0.38);
+  --glass: rgba(255,255,255,0.06);
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:var(--font);background:#000;color:#fff}
+.stage{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.bgvideo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(2px) saturate(120%);transform:scale(1.06);opacity:0.95}
+.overlay{position:absolute;inset:0;background:radial-gradient(ellipse at 30% 40%, rgba(255,120,160,0.12), transparent 20%), linear-gradient(180deg, rgba(0,0,0,0.25), rgba(0,0,0,0.45));pointer-events:none}
+
+/* content area */
+.content{position:relative;z-index:5;text-align:center;max-width:760px;padding:28px}
+.photo-frame{width:320px;height:320px;border-radius:18px;margin:0 auto 18px;overflow:hidden;position:relative;box-shadow:0 18px 60px rgba(0,0,0,0.6);transform:translateZ(0)}
+.photo-frame img{width:100%;height:100%;object-fit:cover;display:block;transform-origin:center center;animation:slowzoom 12s ease-in-out infinite}
+.photo-frame .glow{position:absolute;inset:0;background:radial-gradient(circle at 30% 20%, rgba(255,180,200,0.14), transparent 30%), radial-gradient(circle at 80% 80%, rgba(255,80,140,0.08), transparent 30%);mix-blend-mode:screen;pointer-events:none}
+@keyframes slowzoom{0%{transform:scale(1)}50%{transform:scale(1.04)}100%{transform:scale(1)}}
+
+/* typed heading */
+h1{font-size:1.6rem;letter-spacing:0.2px;margin:0 0 12px;color:#fff;text-shadow:0 6px 26px rgba(255,40,100,0.08)}
+.typed{min-height:48px;font-weight:700}
+
+/* buttons */
+.buttons{display:flex;gap:18px;align-items:center;justify-content:center;margin-top:12px;position:relative;height:72px}
+.btn{min-width:110px;padding:12px 18px;border-radius:999px;border:0;cursor:pointer;font-weight:700;font-size:1rem;box-shadow:0 8px 30px rgba(0,0,0,0.35);backdrop-filter:blur(6px)}
+.yes{background:linear-gradient(180deg,#ff7aa6,#ff2d6f);color:white}
+.no{background:linear-gradient(180deg,#ffffff, #e6e6e6);color:#333}
+.no[aria-disabled="true"]{pointer-events:auto}
+
+/* heart particles (JS will create them) */
+.particle{position:fixed;font-size:18px;pointer-events:none;transform-origin:center center;filter:drop-shadow(0 6px 12px rgba(255,50,120,0.18))}
+
+/* hidden message */
+.hidden{display:none}
+#message{margin-top:18px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:18px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,0.4);color:#fff}
+
+/* sound toggle */
+.sound-toggle{position:fixed;right:18px;bottom:18px;z-index:20}
+.sound-toggle button{background:rgba(255,255,255,0.06);border:0;padding:10px;border-radius:10px;color:#fff;cursor:pointer}
+
+/* typing caret */
+.caret{display:inline-block;width:2px;height:1.05em;background:#fff;margin-left:4px;vertical-align:middle;opacity:1;animation:blink 1s steps(2) infinite}
+@keyframes blink{0%{opacity:1}50%{opacity:0}100%{opacity:1}}
+
+/* responsiveness */
+@media (max-width:520px){
+  .photo-frame{width:260px;height:260px}
+  h1{font-size:1.2rem}
+  .buttons{flex-direction:column;gap:12px;height:auto}
+}
